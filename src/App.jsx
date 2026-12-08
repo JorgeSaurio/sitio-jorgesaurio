@@ -6,7 +6,7 @@ import DetailList from './components/DetailList.jsx'
 
 const navGroups = [
   {
-    label: 'Résumé',
+    label: 'Resume',
     links: [
       { href: '#about', label: 'About' },
       { href: '#experience', label: 'Experience' },
