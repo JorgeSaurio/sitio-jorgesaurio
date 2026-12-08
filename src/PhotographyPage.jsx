@@ -6,7 +6,7 @@ import Gallery from './components/Gallery.jsx'
 const navGroups = [
   {
     label: 'Annex',
-    links: [{ href: '/', label: 'Back to résumé' }],
+    links: [{ href: import.meta.env.BASE_URL, label: 'Back to résumé' }],
   },
 ]
 

@@ -6,7 +6,7 @@ export default function Gallery({ photos }) {
           <figure className="gallery__item">
             {photo.src ? (
               <img
-                src={photo.src}
+                src={`${import.meta.env.BASE_URL}${photo.src}`}
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}

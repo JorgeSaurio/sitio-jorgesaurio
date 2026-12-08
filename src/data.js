@@ -114,7 +114,7 @@ export const contact = {
   ],
 }
 
-// Photography. Put image files in public/photos/ and set `src` to '/photos/file-name.jpg'.
+// Photography. Put image files in public/photos/ and set `src` to 'photos/file-name.jpg'.
 // Entries with `src: null` show an empty frame.
 // `width` and `height` are the image's real pixel size; they keep the layout from jumping while it loads.
 export const photos = [

@@ -17,7 +17,7 @@ const navGroups = [
   },
   {
     label: 'Annex',
-    links: [{ href: '/photography/', label: 'Photography' }],
+    links: [{ href: `${import.meta.env.BASE_URL}photography/`, label: 'Photography' }],
   },
 ]
 
