@@ -1,18 +1,18 @@
-# Manual de usuario
+# User manual
 
-Guía para editar este sitio o replicar su estructura. El sitio tiene dos páginas:
+How to edit this site or reuse its structure. The site has two pages:
 
-- `/`: el currículum (About, Experience, Skills, Education, Recognition).
-- `/photography/`: el anexo de fotografía.
+- `/`: the resume (About, Experience, Skills, Education, Recognition).
+- `/photography/`: the photography annex.
 
-Está hecho con React y Vite, con CSS simple y sin librerías de UI.
+It is built with React and Vite, with plain CSS and no UI libraries.
 
-## 1. Requisitos
+## 1. Requirements
 
-- [Node.js](https://nodejs.org) 20 o superior (incluye `npm`).
-- Git, si vas a clonar el repositorio.
+- [Node.js](https://nodejs.org) 20 or later (includes `npm`).
+- Git, if you are going to clone the repository.
 
-## 2. Instalar y ejecutar
+## 2. Install and run
 
 ```bash
 git clone https://github.com/JorgeSaurio/sitio-jorgesaurio.git
@@ -21,148 +21,148 @@ npm install
 npm run dev
 ```
 
-Abre la dirección que muestra la terminal (normalmente `http://localhost:5173`). Los cambios se ven al guardar, sin recargar.
+Open the address shown in the terminal (usually `http://localhost:5173`). Changes appear as soon as you save, without reloading.
 
-| Comando | Qué hace |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Genera el sitio final en `dist/` |
-| `npm run preview` | Sirve `dist/` para revisarlo antes de publicar |
+| `npm run dev` | Development server |
+| `npm run build` | Builds the final site into `dist/` |
+| `npm run preview` | Serves `dist/` so you can check it before publishing |
 
-## 3. Estructura
+## 3. Structure
 
 ```
-index.html                  Página del currículum (entrada)
-photography/index.html      Página de fotografía (entrada)
-public/                     Archivos que se copian tal cual (favicon, fotos)
-  photos/                   Aquí van las fotos
+index.html                  Resume page (entry point)
+photography/index.html      Photography page (entry point)
+public/                     Files copied as is (favicon, photos)
+  photos/                   Photos go here
 src/
-  data.js                   TODO el contenido del sitio
-  styles.css                Todos los estilos
-  App.jsx                   Página del currículum
-  PhotographyPage.jsx       Página de fotografía
-  main.jsx, photography.jsx Arrancan cada página
-  mount.jsx                 Carga fuentes y estilos comunes
+  data.js                   ALL of the site's content
+  styles.css                All styles
+  App.jsx                   Resume page
+  PhotographyPage.jsx       Photography page
+  main.jsx, photography.jsx Start each page
+  mount.jsx                 Loads shared fonts and styles
   components/
-    Layout.jsx              Cabecera + contenido + pie (compartido)
-    Header.jsx              Nombre, contacto y menú
-    Section.jsx             Bloque con título
-    ExperienceList.jsx      Lista de experiencia laboral
-    DetailList.jsx          Lista simple (educación, reconocimientos)
-    Gallery.jsx             Grilla de fotos
-vite.config.js              Declara las dos páginas
+    Layout.jsx              Header + content + footer (shared)
+    Header.jsx              Name, contact details and menu
+    Section.jsx             Block with a heading
+    ExperienceList.jsx      Work experience list
+    DetailList.jsx          Simple list (education, recognition)
+    Gallery.jsx             Photo grid
+vite.config.js              Declares the two pages
 ```
 
-Regla general: **para cambiar textos solo se edita `src/data.js`**. Los componentes no contienen contenido.
+General rule: **to change text, edit only `src/data.js`**. Components hold no content.
 
-## 4. Editar el contenido
+## 4. Editing content
 
-Todo está en `src/data.js`, agrupado por bloque. Los textos van entre comillas simples `'...'`. Si un texto lleva apóstrofo, usa el apóstrofo tipográfico `’` o cambia las comillas por backticks.
+Everything is in `src/data.js`, grouped by block. Text goes between single quotes `'...'`. If a text contains an apostrophe, use the typographic apostrophe `’` or switch the quotes to backticks.
 
-### Perfil (cabecera y About)
+### Profile (header and About)
 
 ```js
 export const profile = {
   name: 'Jorge Soto Retamal',
   role: 'Computer engineering student · Python developer, data and BI',
   location: 'Santiago, Chile',
-  summary: ['Primer párrafo de About.', 'Segundo párrafo.'],
+  summary: ['First About paragraph.', 'Second paragraph.'],
 }
 ```
 
-`summary` acepta tantos párrafos como quieras.
+`summary` takes as many paragraphs as you want.
 
-### Contacto
+### Contact
 
 ```js
 export const contact = {
-  email: 'correo@ejemplo.com',
+  email: 'email@example.com',
   links: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/usuario' },
-    { label: 'GitHub', url: 'https://github.com/usuario' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/username' },
+    { label: 'GitHub', url: 'https://github.com/username' },
   ],
 }
 ```
 
-Para agregar otro enlace, suma un objeto `{ label, url }` a `links`.
+To add another link, add a `{ label, url }` object to `links`.
 
-### Experiencia
+### Experience
 
-Cada trabajo tiene `role`, `org` y `period`. Después puede llevar **una** de estas dos formas:
+Each job has `role`, `org` and `period`. It can then take **one** of these two forms:
 
 ```js
-// a) Viñetas directas
+// a) Bullet points directly
 {
-  role: 'Cargo',
-  org: 'Empresa',
+  role: 'Job title',
+  org: 'Company',
   period: '2022 to 2024',
-  points: ['Logro uno.', 'Logro dos.'],
+  points: ['Achievement one.', 'Achievement two.'],
 },
 
-// b) Varios proyectos dentro del mismo trabajo
+// b) Several projects within the same job
 {
-  role: 'Cargo',
-  org: 'Empresa',
+  role: 'Job title',
+  org: 'Company',
   period: '2023 to present',
   projects: [
-    { name: 'Proyecto', period: '2023 to 2024', points: ['Logro.'] },
+    { name: 'Project', period: '2023 to 2024', points: ['Achievement.'] },
   ],
 },
 ```
 
-El orden en la lista es el orden en pantalla (lo más reciente primero).
+The order in the list is the order on screen (most recent first).
 
-### Habilidades
+### Skills
 
 ```js
 { group: 'Languages', items: 'Python, Java, SQL' },
 ```
 
-### Educación y reconocimientos
+### Education and recognition
 
 ```js
 {
-  title: 'Título o premio',
-  org: 'Institución',      // opcional
-  period: '2025',          // opcional
-  detail: 'Una línea de detalle.',
+  title: 'Degree or award',
+  org: 'Institution',      // optional
+  period: '2025',          // optional
+  detail: 'One line of detail.',
 },
 ```
 
-### Idiomas
+### Languages
 
 ```js
 export const languages = 'Spanish: native · English: intermediate'
 ```
 
-## 5. Cargar fotos
+## 5. Adding photos
 
-1. Copia las imágenes en `public/photos/` (por ejemplo `public/photos/valparaiso.jpg`).
-2. En `src/data.js`, edita la lista `photos`:
+1. Copy the images into `public/photos/` (for example `public/photos/valparaiso.jpg`).
+2. In `src/data.js`, edit the `photos` list:
 
 ```js
 export const photos = [
   {
-    src: 'photos/valparaiso.jpg',     // sin barra inicial
-    alt: 'Cerros de Valparaíso al atardecer',
-    caption: 'Valparaíso, 2025',      // opcional; vacío = sin pie de foto
-    width: 1600,                      // tamaño real en píxeles
+    src: 'photos/valparaiso.jpg',     // no leading slash
+    alt: 'Hills of Valparaíso at sunset',
+    caption: 'Valparaíso, 2025',      // optional; empty = no caption
+    width: 1600,                      // real size in pixels
     height: 2000,
   },
 ]
 ```
 
-- Una entrada con `src: null` muestra un marco vacío. Bórrala si no la necesitas.
-- `alt` describe la foto para lectores de pantalla. No la dejes vacía en fotos reales.
-- `width` y `height` evitan que la página salte mientras carga. En Windows se ven en *Propiedades > Detalles* del archivo.
-- La grilla recorta todas las fotos a proporción 4:5. Para cambiarla, edita `aspect-ratio` en `.gallery__item img` dentro de `src/styles.css`.
-- Recomendado: exportar a unos 1600 px del lado largo, en JPG o WebP, bajo 500 KB cada una.
+- An entry with `src: null` shows an empty frame. Delete it if you don't need it.
+- `alt` describes the photo for screen readers. Don't leave it empty for real photos.
+- `width` and `height` keep the page from jumping while it loads. On Windows you can find them under the file's *Properties > Details*.
+- The grid crops every photo to a 4:5 ratio. To change it, edit `aspect-ratio` in `.gallery__item img` inside `src/styles.css`.
+- Recommended: export at about 1600 px on the long side, as JPG or WebP, under 500 KB each.
 
-Las fotos se cargan solo cuando el visitante llega a ellas (`loading="lazy"`).
+Photos load only when the visitor scrolls to them (`loading="lazy"`).
 
-## 6. Agregar, quitar o reordenar bloques del currículum
+## 6. Adding, removing or reordering resume blocks
 
-Los bloques están en `src/App.jsx`. Cada uno es un `<Section>`:
+The blocks live in `src/App.jsx`. Each one is a `<Section>`:
 
 ```jsx
 <Section id="awards" title="Awards">
@@ -170,23 +170,23 @@ Los bloques están en `src/App.jsx`. Cada uno es un `<Section>`:
 </Section>
 ```
 
-Para agregar un bloque:
+To add a block:
 
-1. Crea los datos en `src/data.js`: `export const awards = [ ... ]`.
-2. Impórtalos al inicio de `App.jsx`: `import { ..., awards } from './data.js'`.
-3. Agrega el `<Section>` donde quieras que aparezca.
-4. Agrega el enlace al menú en `navGroups`, dentro de `App.jsx`: `{ href: '#awards', label: 'Awards' }`. El `href` debe ser `#` más el `id` del Section.
+1. Create the data in `src/data.js`: `export const awards = [ ... ]`.
+2. Import it at the top of `App.jsx`: `import { ..., awards } from './data.js'`.
+3. Add the `<Section>` where you want it to appear.
+4. Add the menu link in `navGroups`, inside `App.jsx`: `{ href: '#awards', label: 'Awards' }`. The `href` must be `#` followed by the Section's `id`.
 
-Para quitar un bloque, borra su `<Section>` y su enlace en `navGroups`. Para reordenarlos, mueve los `<Section>` y los enlaces.
+To remove a block, delete its `<Section>` and its link in `navGroups`. To reorder them, move the `<Section>` elements and the links.
 
-`DetailList` sirve para cualquier lista de `{ title, org, period, detail }`. Si un bloque necesita otra forma, crea un componente nuevo en `src/components/` siguiendo el estilo de los existentes.
+`DetailList` works for any list of `{ title, org, period, detail }`. If a block needs a different shape, create a new component in `src/components/` following the style of the existing ones.
 
-## 7. Agregar una página nueva
+## 7. Adding a new page
 
-Ejemplo: una página `/talks/`.
+Example: a `/talks/` page.
 
-1. Copia `photography/index.html` a `talks/index.html` y cambia el `<title>`, la `description` y el script a `/src/talks.jsx`.
-2. Crea `src/talks.jsx`:
+1. Copy `photography/index.html` to `talks/index.html` and change the `<title>`, the `description` and the script to `/src/talks.jsx`.
+2. Create `src/talks.jsx`:
 
    ```js
    import { mount } from './mount.jsx'
@@ -195,66 +195,66 @@ Ejemplo: una página `/talks/`.
    mount(TalksPage)
    ```
 
-3. Crea `src/TalksPage.jsx` copiando `PhotographyPage.jsx` y cambiando su contenido.
-4. Registra la página en `vite.config.js`, dentro de `input`:
+3. Create `src/TalksPage.jsx` by copying `PhotographyPage.jsx` and changing its content.
+4. Register the page in `vite.config.js`, inside `input`:
 
    ```js
    talks: resolve(import.meta.dirname, 'talks/index.html'),
    ```
 
-5. Enlázala desde el menú en `App.jsx`: `` { href: `${import.meta.env.BASE_URL}talks/`, label: 'Talks' } ``.
+5. Link it from the menu in `App.jsx`: `` { href: `${import.meta.env.BASE_URL}talks/`, label: 'Talks' } ``.
 
-## 8. Cambiar el aspecto
+## 8. Changing the look
 
-Todo está en `src/styles.css`. Los valores globales están al inicio, en `:root`:
+Everything is in `src/styles.css`. Global values are at the top, in `:root`:
 
-| Variable | Uso |
+| Variable | Use |
 | --- | --- |
-| `--font-display` | Títulos (Source Serif 4) |
-| `--font-body` | Texto (Public Sans) |
-| `--color-bg`, `--color-text` | Fondo y texto |
-| `--color-muted` | Texto secundario (fechas, etiquetas) |
-| `--color-line` | Líneas divisorias |
-| `--color-accent` | Enlaces |
-| `--space-1` a `--space-5` | Escala de espacios |
+| `--font-display` | Headings (Source Serif 4) |
+| `--font-body` | Body text (Public Sans) |
+| `--color-bg`, `--color-text` | Background and text |
+| `--color-muted` | Secondary text (dates, labels) |
+| `--color-line` | Divider lines |
+| `--color-accent` | Links |
+| `--space-1` to `--space-5` | Spacing scale |
 
-Hay un segundo bloque `:root` dentro de `@media (prefers-color-scheme: dark)` con los colores del modo oscuro. Si cambias un color, cambia también su versión oscura.
+There is a second `:root` block inside `@media (prefers-color-scheme: dark)` with the dark mode colors. If you change a color, change its dark version too.
 
-Para cambiar fuentes: instala otra con `npm install @fontsource-variable/nombre`, cambia los `import` en `src/mount.jsx` y actualiza las variables `--font-*`.
+To change fonts: install another one with `npm install @fontsource-variable/name`, change the `import` lines in `src/mount.jsx` and update the `--font-*` variables.
 
-Criterios que sigue el diseño, por si quieres mantenerlo coherente:
+Principles the design follows, if you want to keep it consistent:
 
-- Un solo color de acento. Sin gradientes, sombras de brillo ni efecto vidrio.
-- Listas y filas en vez de tarjetas.
-- Textos en *sentence case* (solo la primera letra en mayúscula), sin flechas en enlaces y sin frases de marketing.
-- Contraste de texto de al menos 4.5:1 (WCAG AA).
-- Foco visible al navegar con teclado y respeto por `prefers-reduced-motion`.
+- A single accent color. No gradients, glow shadows or glass effects.
+- Lists and rows instead of cards.
+- Text in sentence case, no arrows on links and no marketing phrases.
+- Text contrast of at least 4.5:1 (WCAG AA).
+- Visible focus when navigating with the keyboard, and respect for `prefers-reduced-motion`.
 
-## 9. Publicar
+## 9. Publishing
 
 ```bash
 npm run build
 ```
 
-Sube el contenido de `dist/` a cualquier hosting estático. No necesita servidor ni configuración de rutas, porque cada página es un archivo HTML real.
+Upload the contents of `dist/` to any static host. It needs no server or route configuration, because each page is a real HTML file.
 
-- **Netlify / Vercel / Cloudflare Pages**: conecta el repositorio, comando `npm run build`, carpeta `dist`.
-- **GitHub Pages en `usuario.github.io/repositorio/`**: el sitio vive en una subcarpeta. Agrega `base` en `vite.config.js`:
+- **Netlify / Vercel / Cloudflare Pages**: connect the repository, build command `npm run build`, output folder `dist`.
+- **GitHub Pages at `username.github.io/repository/`**: the site lives in a subfolder. Add `base` to `vite.config.js`:
 
   ```js
   export default defineConfig({
-    base: '/repositorio/',
+    base: '/repository/',
     // ...
   })
   ```
 
-  Los enlaces internos y las fotos usan `import.meta.env.BASE_URL`, así que se ajustan solos. Si agregas enlaces internos nuevos, úsalo también.
+  Internal links and photos use `import.meta.env.BASE_URL`, so they adjust automatically. If you add new internal links, use it as well.
 
-## 10. Problemas comunes
+## 10. Common problems
 
-| Síntoma | Causa probable |
+| Symptom | Likely cause |
 | --- | --- |
-| Pantalla en blanco o con un error superpuesto | Error de sintaxis en `data.js` (falta una coma o una comilla). Revisa la terminal donde corre `npm run dev`. |
-| Una foto no aparece | `src` con barra inicial (`/photos/...`) o nombre de archivo distinto (mayúsculas incluidas). |
-| Un enlace del menú no baja a su bloque | El `href` no coincide con el `id` del `<Section>`. |
-| `npm run dev` dice que hay otro proceso de Vite | Ya hay un servidor corriendo. Usa ese, ciérralo, o usa otro puerto: `npx vite --port 5174`. |
+| Blank screen or an error overlay | Syntax error in `data.js` (a missing comma or quote). Check the terminal running `npm run dev`. |
+| A photo doesn't show | `src` has a leading slash (`/photos/...`) or the file name doesn't match (case included). |
+| A menu link doesn't scroll to its block | The `href` doesn't match the `<Section>`'s `id`. |
+| `npm run dev` says there is another Vite process | A server is already running. Use that one, stop it, or use another port: `npx vite --port 5174`. |

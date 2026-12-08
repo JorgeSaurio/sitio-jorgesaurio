@@ -7,4 +7,4 @@ npm install
 npm run dev
 ```
 
-User manual (editing content, adding photos, adding sections and pages, publishing): [docs/MANUAL.md](docs/MANUAL.md). The manual is written in Spanish.
+User manual (editing content, adding photos, adding sections and pages, publishing): [docs/MANUAL.md](docs/MANUAL.md).
